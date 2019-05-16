@@ -157,3 +157,4 @@ In the Abstracts page, the user is presented with a list of 86 abstracts extract
 ![](https://github.com/Viral1101/ResearchPaperClassification/blob/master/Documentation/predict.PNG) 
 
 ### LSTM
+An LSTM was trained to expand the capabilities of the project.
