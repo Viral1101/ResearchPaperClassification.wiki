@@ -204,3 +204,36 @@ score,acc = model.evaluate(X_test,Y_test,verbose=2,batch_size=batch_size)
 model.save('lstm_model.h5')
 ```
 
+### Predict
+When clicking the clipboard from the Abstracts page, the index of the abstract is sent to the `def predicts(request)` function. The model is loaded from the h5 file and the test data is loaded into a dataframe before being processed similarly as in preparing the LSTM model.
+
+```python
+    model = load_model('E:\\Documents\\GitHub\\ResearchPaperClassification\\src\\pub_class\\lstm_model.h5')
+    text = data2.iloc[pid]['abstract']
+
+    text = [text]
+```
+
+Using the saved model, the classes are predicted from the vectorized abstract. The predicted class is converted back into a string representation and passed on the the web page for display.
+
+```python
+    data['abstract'] = data['abstract'].apply(lambda x: x.lower())
+    data['mesh'] = data['mesh'].apply(lambda x: x.lower())
+    labelencoder = LabelEncoder()
+    integer_encoded = labelencoder.fit_transform(data['mesh'])
+
+    result = model.predict_classes(X)
+
+    output = labelencoder.inverse_transform(result)[0]
+```
+
+## Results
+The LSTM model showed really good accuracy while training (95%), but the validation accuracy was not nearly as good (53%). This is likely because of the size of the abstracts and the divergent nature of the vocabulary contained within them. It is fairly common in biological research to use gene names, which are generally indicated by capitalized letters but can also be referred to by their proper name. Additionally, there are a vast number of different genes that could be discussed.  
+
+![](https://github.com/Viral1101/ResearchPaperClassification/blob/master/Documentation/result.PNG)
+
+## Challenges
+Originally, the MeSHs were not limited. The caused the models originally attempted to contain over 5000 possible classes. As a result, they took an excessive amount of time to train in order to evaluate before they required alteration. There was a desire to switch over to GPU processing, however, there doesn't appear to be much support for AMD GPUs at present on a Windows device. The availability of Google colab saved the model training portion.
+
+## Future work
+The prediction is not very good at all for the abstracts. There may be a way to adjust the LSTM to give better output; it might even prove interesting to run the LDA topics through a neural net for classification against the Medical Subject Headings. A CNN could be explored as well. Additionally, parsing out the citation information from the PDF would be useful for a purported citation manager. The HTML portion is not, at present, dogmatically Django; the HTML needs be cleaned up to abstract the website sections (header, nav-bars, etc.) away from the content.
