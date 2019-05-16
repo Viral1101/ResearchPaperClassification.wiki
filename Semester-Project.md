@@ -143,7 +143,8 @@ def create_input_vector(filename):
 ### Abstracts
 A large collection of abstracts and their Medical Subject Headings were obtained from the National Library of Medicine located at [https://www.nlm.nih.gov/databases/download/mesh.html](https://www.nlm.nih.gov/databases/download/mesh.html). The files were downloaded as XML and processed with a utility function ([parse_xml.py](https://github.com/Viral1101/ResearchPaperClassification/blob/master/src/pub_class/parse_xml.py)) to build a training set and a test set for use with the web UI. The training set included the first five xml files available, and the test set used the 55th one.
 
-To improve the model, only certain subject headings were included. These were identified by selecting the most frequently occurring 11 (due to a counting error) headings.
+To improve the model, only certain subject headings were included. These were identified by selecting the most frequently occurring 11 (due to a counting error) headings: `'Epitopes', 'Immunity, Cellular', 'Staining and Labeling', 'Antibody Formation', 'Genes', 'Hydrogen-Ion Concentration', 'Histocompatibility Antigens', 'Electroencephalography', 'Antigens', 'HLA Antigens', 'Aging'`.
+
 
 ```python
 data2 = df[df['mesh'].isin(['Epitopes', 'Immunity, Cellular', 'Staining and Labeling', 'Antibody Formation', 'Genes',
